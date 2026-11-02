@@ -1,10 +1,14 @@
-function Card({ card, onClick }) {
-  return (
-    <button type="button" className="card" onClick={() => onClick(card.id)}>
-      {card.image && <img src={card.image} alt="" />}
-      <span>{card.name}</span>
-    </button>
+import { Fragment, useState } from 'react'
+
+export default function Card() {
+
+  const [ cardState, setCardState ] = useState({})
+
+  return(
+    <Fragment>
+      <div>
+        Card
+      </div>
+    </Fragment>
   )
 }
-
-export default Card
