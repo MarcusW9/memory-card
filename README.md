@@ -6,6 +6,7 @@ A memory game built with React for [The Odin Project](https://www.theodinproject
 
 - [ ] Show a scoreboard with the **current score** and the **best score**
 - [ ] Show a grid of cards, each with an image and a name, fetched from an external API (`src/api/fetchCards.js`)
+- [ ] 12 cards 3 rows of 4
 - [ ] Clicking a card shuffles the cards into a random order (`src/utils/shuffle.js`)
 - [ ] Clicking a new card increases the score; clicking a card twice resets it
 - [ ] Update the best score when the current score beats it

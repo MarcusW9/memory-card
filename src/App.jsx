@@ -6,8 +6,20 @@ import './App.css'
 
 
 export default function App() {
+
+    const [ clickedIds, setClickedIds ] = useState([])
+
+    function handleCardClick(clickedId) {
+
+        if (clickedIds.includes(clickedId)) {
+            console.log("lose")
+            return
+        } 
+
+        setClickedIds([...clickedIds, clickedId])
+    }
     
     return(
-        <Card />
+        <CardGrid numberOfCards={12} onCardClick={handleCardClick}/>
     )
 }
