@@ -85,6 +85,40 @@ it('increments the counter on click', async () => {
 
 Prefer queries that reflect how users find elements: `getByRole`, `getByLabelText`, `getByText`.
 
+### Notes: stubbing `fetch` in tests
+
+`Card` fetches from the PokéAPI on mount. Tests should never hit the real network (slow, flaky, and the data can change), so the global `fetch` is replaced with a **stub**: a fake that returns a canned answer.
+
+```jsx
+beforeEach(() => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      name: 'bulbasaur',
+      sprites: { front_default: 'x.png' },
+      types: [{ type: { name: 'grass' } }, { type: { name: 'poison' } }],
+    }),
+  }))
+})
+```
+
+How to read it, outside in:
+
+- `beforeEach(fn)` runs `fn` before every test in the file, so each test starts with a fresh fake.
+- `vi.stubGlobal('fetch', X)` replaces the global `fetch` with `X` for the test.
+- `vi.fn()` creates a fake function that records how it was called.
+- `.mockResolvedValue(Y)` makes it return a promise that resolves to `Y`, which matches `await fetch(...)`.
+- `Y` mimics a real response: `ok` (read by `if (!response.ok)`) and a `json()` method (read by `await response.json()`).
+- The extra parentheses around `({ ... })` make JS read it as an object literal, not a function body.
+
+The stub only needs the fields `Card` actually reads (`name`, `sprites.front_default`, `types[].type.name`). If `Card` starts reading a new field, add it to the stub too.
+
+Vocabulary: a **stub** returns a fixed value, a **mock** is a fake you also assert on (was it called, with what?), and a **spy** wraps the real function so you can watch calls. `vi.fn()` can act as either of the first two.
+
+Vitest vs Jest: the API is almost the same, with `vi.fn()` / `vi.mock()` / `vi.spyOn()` in place of `jest.*`. Run `pnpm test` for watch mode or `pnpm test --run` for a single run.
+
+Async tips: use `await screen.findByText(...)` to wait for fetched content (`getByText` checks immediately and fails if the data isn't there yet).
+
 ## Deploying to Netlify
 
 `netlify.toml` tells Netlify to run `pnpm build` and publish `dist/`.
