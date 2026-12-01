@@ -22,17 +22,17 @@ export default function App() {
     }
 
     function resetGame() {
-
+        setClickedIds([])
     }
 
-
-
     function loseGame() {
-        setBestScore(Math.max(bestScore ,clickedIds.length))
-        resetCards()
+        setBestScore(Math.max(bestScore, clickedIds.length))
+        resetGame()
     }
 
     function handleCardClick(clickedId) {
+
+        shuffleCardGridArray(cardGridArray)
 
         if (clickedIds.includes(clickedId)) {
             loseGame()
