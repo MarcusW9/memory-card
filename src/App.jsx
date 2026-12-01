@@ -43,6 +43,6 @@ export default function App() {
     }
     
     return(
-        <CardGrid numberOfCards={12} onCardClick={handleCardClick}/>
+        <CardGrid arr={cardGridArray} onCardClick={handleCardClick}/>
     )
 }

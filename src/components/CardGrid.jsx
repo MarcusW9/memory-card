@@ -3,9 +3,8 @@ import Card from "./Card.jsx"
 
 
 
-export default function CardGrid({numberOfCards, onCardClick}) {
+export default function CardGrid({arr, onCardClick}) {
   
-  const arr = Array.from({length: numberOfCards}, (_, i) => i + 1)
   const url = `https://pokeapi.co/api/v2/pokemon/`
 
   return(
