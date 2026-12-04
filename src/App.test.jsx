@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import App from './App'
+import CardGrid from './components/CardGrid'
 
 describe('App', () => {
   it('renders the heading', () => {
@@ -18,7 +19,9 @@ describe('App', () => {
 
   it('renders the cards', () => {
     render(<App />)
-    expect(screen.getAllByRole('button')).toHaveLength(12)
+
+    let grid = screen.getByRole('region', { name: /cards/i })
+    expect(within(grid).getAllByRole('button')).toHaveLength(12)
   })
 
   // TODO: add tests as you build the game logic, e.g.
