@@ -50,8 +50,10 @@
 
 h1 { text-transform: capitalize; }
 
-.card h1 {
+.card-pokemon-name {
   font-size: clamp(0.9rem, 4vw, 2rem);
+  font-weight: bold;
+  text-transform: capitalize;
   overflow-wrap: anywhere;
   text-align: center;
 }
@@ -62,10 +64,13 @@ h1 { text-transform: capitalize; }
   object-fit: contain;
 }
 
-.card ul {
-  list-style: none;
+.card-pokemon-types {
   padding: 0;
   display: flex;
   justify-content: center;
   gap: 0.5rem;
+}
+
+.score-container {
+  display: flex;
 }

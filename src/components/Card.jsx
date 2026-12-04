@@ -53,15 +53,15 @@ export default function Card({url, onCardClick}) {
   }, [url])
 
   return(
-    <div className='card' onClick={onCardClick}>
-      <h1>{cardContent.name}</h1>
-      <div>
-        <img src={cardContent.imageURL} />
-        <ul>
-        {cardContent.types.map(t => <li key={t}>{t}</li>)}
-        </ul>
-      </div>
+    <button className='card' onClick={onCardClick}>
+      <span className='card-pokemon-name'>{cardContent.name}</span>
+      <span className='card-main-body'>
+        <img src={cardContent.imageURL} alt="" />
+        <span className='card-pokemon-types'>
+        {cardContent.types.map(t => <span key={t}>{t}</span>)}
+        </span>
+      </span>
       
-    </div>
+    </button>
   )
 }
