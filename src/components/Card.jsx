@@ -13,11 +13,14 @@ export default function Card({url, onCardClick}) {
     imageURL : "",
     types: [],
   })
-    
+
+  const [ fetchPhase, setFetchPhase ] = useState('Loading')  
 
   const currentController = useRef(null)
 
   const pokeFetch = async (url) => {
+
+    setFetchPhase('Loading')
 
     if (currentController.current) {
       currentController.current.abort();
@@ -38,11 +41,15 @@ export default function Card({url, onCardClick}) {
         imageURL : returnPokeData.sprites.front_default,
         types: returnPokeData.types.map(t => t.type.name)
       }))
+
+      setFetchPhase('Success')
+      
     } catch (error) {
       if (error.name === 'AbortError') {
         console.log('Fetch aborted')
         return;
       }
+      setFetchPhase('Error')
       console.error('Fetch failed:', error);
     }
   }
@@ -54,13 +61,22 @@ export default function Card({url, onCardClick}) {
 
   return(
     <button className='card' onClick={onCardClick}>
-      <span className='card-pokemon-name'>{cardContent.name}</span>
-      <span className='card-main-body'>
-        <img src={cardContent.imageURL} alt="" />
-        <span className='card-pokemon-types'>
-        {cardContent.types.map(t => <span key={t}>{t}</span>)}
-        </span>
-      </span>
+
+      {fetchPhase === 'Loading' && <span>Loading</span>}
+      
+      {fetchPhase === 'Success' && (
+        <Fragment>
+          <span className='card-pokemon-name'>{cardContent.name}</span>
+          <span className='card-main-body'>
+            <img src={cardContent.imageURL} alt="" />
+            <span className='card-pokemon-types'>
+              {cardContent.types.map(t => <span key={t}>{t}</span>)}
+            </span>
+          </span>
+        </Fragment>
+      )}
+
+      {fetchPhase === 'Error' && <span>Couldn't load this card</span>}
       
     </button>
   )
