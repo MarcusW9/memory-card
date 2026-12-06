@@ -7,14 +7,21 @@ describe('App', () => {
   it('renders the heading', () => {
     render(<App />)
     expect(
-      screen.getByRole('heading', { name: /memory card/i }),
+      screen.getByRole('heading', { name: /Memory Game/i }),
     ).toBeInTheDocument()
   })
 
   it('starts with a score and best score of 0', () => {
     render(<App />)
-    expect(screen.getByText('Score: 0')).toBeInTheDocument()
-    expect(screen.getByText('Best score: 0')).toBeInTheDocument()
+    expect(screen.getByText('Current Score:')).toBeInTheDocument()
+    expect(screen.getByText('Best Score:')).toBeInTheDocument()
+    expect(screen.getAllByText('0')).toHaveLength(2)
+
+    const currentScore = screen.getByRole('group', { name: /current score/i })
+    expect(within(currentScore).getByText('0')).toBeInTheDocument()
+
+    const bestScore = screen.getByRole('group', { name : /best score/i })
+    expect(within(bestScore).getByText('0')).toBeInTheDocument()
   })
 
   it('renders the cards', () => {
