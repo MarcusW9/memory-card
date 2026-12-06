@@ -60,7 +60,7 @@ export default function Card({url, onCardClick}) {
   }, [url])
 
   return(
-    <button className='card' onClick={onCardClick}>
+    <button className='card' onClick={onCardClick} disabled={fetchPhase !== 'Success'}>
 
       {fetchPhase === 'Loading' && <span>Loading</span>}
       

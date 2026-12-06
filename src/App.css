@@ -48,6 +48,12 @@
   transform: scale(1.04);
 }
 
+.card:disabled {
+  transform: none;
+  cursor: default;
+  opacity: 0.8;
+}
+
 h1 { text-transform: capitalize; }
 
 .card-pokemon-name {
